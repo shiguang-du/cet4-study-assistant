@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="校园四级备考助手：高频词汇、作文模板、翻译练习与本地笔记，一个页面搞定四级日常复习。" />
+  <title>校园四级备考助手</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!--
+    SVG 图标精灵：把页面用到的图标集中定义在这里，
+    后续通过 <use href="#icon-xxx"> 复用，减少重复代码。
+  -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 3l9 7.5" /><path d="M5.5 9.5V21h13V9.5" /><path d="M9.5 21v-6h5v6" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24">
+      <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z" />
+    </symbol>
+    <symbol id="icon-translate" viewBox="0 0 24 24">
+      <path d="M4 6h9" /><path d="M8.5 3.5V6" /><path d="M6 10c1.4 2.3 3.2 3.9 5.6 5" /><path d="M13 21l4.5-10 4.5 10" /><path d="M14.8 17h5.4" />
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M6 3h9l4 4v14H6z" /><path d="M15 3v5h4" /><path d="M9 12h6" /><path d="M9 16h6" />
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><path d="M9 9h10v10H9z" /><path d="M5 15H4V5h10v1" /></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 5 4.5L19 7" /></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" /><path d="m18.5 15.5.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" /></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v5h-5" /></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h11" /><path d="M9 12h11" /><path d="M9 18h11" /><path d="M4 6h.01" /><path d="M4 12h.01" /><path d="M4 18h.01" /></symbol>
+    <symbol id="icon-light" viewBox="0 0 24 24"><path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2h5.4c0-.8.3-1.5.9-2A6 6 0 0 0 12 3z" /></symbol>
+    <symbol id="icon-game" viewBox="0 0 24 24">
+      <path d="M7 8h10a4 4 0 0 1 3.8 2.7l1.1 3.3a2.6 2.6 0 0 1-4.7 2.2L15 14H9l-2.2 2.2A2.6 2.6 0 0 1 2.1 14l1.1-3.3A4 4 0 0 1 7 8z" />
+      <path d="M7.5 11v2.5" /><path d="M6.25 12.25h2.5" /><circle cx="16" cy="11.5" r="0.7" /><circle cx="18" cy="13" r="0.7" />
+    </symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24">
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 12.5h.01M9.5 12.5h.01M13 12.5h.01M16.5 12.5h.01M8 15h8" />
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" /></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24">
+      <path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3" /><path d="M12 13v4M8.5 21h7M10 17h4l1 4H9z" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M7 10h6M7 14h4" /><path d="m15.5 9.5 1.8 1.8 3-3.2" />
+    </symbol>
+  </svg>
+
+  <!-- Vue 挂载点：整站的页面结构都写在 #app 内部，便于课堂逐段讲解。 -->
+  <div id="app" v-cloak>
+    <div class="app-shell">
+
+      <!-- 左侧导航 -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="brand-icon" viewBox="0 0 24 24">
+              <path class="cap-board" d="M12 3 2 8.4 12 13.8 22 8.4 12 3Z" />
+              <path class="cap-base" d="M6 11.1v4.3c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1v-4.3l-6 3.5-6-3.5Z" />
+              <path class="cap-tassel" d="M21 10.2v3.8" />
+              <circle class="cap-tassel-dot" cx="21" cy="14.8" r="1.5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>校园四级备考助手</strong>
+            <span>CET-4 STUDY COMPANION</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="主导航">
+          <p class="nav-label">学习中心</p>
+          <button
+            v-for="item in navItems"
+            :key="item.id"
+            type="button"
+            class="nav-item"
+            :class="{ active: currentView === item.id }"
+            @click="navigate(item.id)"
+          >
+            <svg class="icon"><use :href="'#icon-' + item.icon"></use></svg>
+            <span>{{ item.label }}</span>
+            <i v-if="currentView === item.id" class="nav-dot"></i>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <svg class="icon"><use href="#icon-target"></use></svg>
+          <strong>今日小目标</strong>
+          <p>每天 20 分钟，词汇 + 模板 + 翻译，稳定推进。</p>
+          <div class="sidebar-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </aside>
+
+      <!-- 右侧主内容区 -->
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">CET-4 STUDY SPACE</p>
+            <h1>{{ currentMeta.title }}</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="date-pill">{{ todayLabel }}</span>
+            <span class="status-pill"><span class="status-dot"></span>本地运行 · 无需后端</span>
+            <button type="button" class="ghost-btn" @click="navigate('home')">
+              返回首页
+              <svg class="icon icon-sm"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+
+          <!-- ========== 首页 ========== -->
+          <section v-show="currentView === 'home'" class="view">
+            <div class="hero-card">
+              <div class="hero-copy">
+                <span class="hero-kicker">面向本校学生 · 轻量化备考</span>
+                <h2>把四级备考，<br /><span>拆成每天的小任务。</span></h2>
+                <p>高频词汇、写作模板、翻译练习和随手笔记，一个页面全部搞定。无需注册，不依赖后端，打开就能开始复习。</p>
+                <div class="hero-actions">
+                  <button type="button" class="primary-btn" @click="navigate('vocabulary')">
+                    开始背单词
+                    <svg class="icon icon-sm"><use href="#icon-arrow-right"></use></svg>
+                  </button>
+                  <button type="button" class="secondary-btn light" @click="navigate('writing')">查看作文模板</button>
+                </div>
+              </div>
+              <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="float-card float-card-a">
+                  <span>今日目标</span>
+                  <strong>20 个高频词</strong>
+                  <div class="mini-progress"><i></i></div>
+                </div>
+                <div class="float-card float-card-b">
+                  <span>写作场景</span>
+                  <strong>{{ writingTemplates.length }} 类模板</strong>
+                </div>
+                <div class="hero-quote">
+                  <span>DAILY FOCUS</span>
+                  <p>先完成，再完美。</p>
+                </div>
+                <div class="hero-book">
+                  <span>CET</span>
+                  <strong>4</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <article class="stat-card" v-for="stat in homeStats" :key="stat.label">
+                <span class="stat-icon" :class="stat.tone">
+                  <svg class="icon"><use :href="'#icon-' + stat.icon"></use></svg>
+                </span>
+                <div class="stat-text">
+                  <strong>{{ stat.value }}</strong>
+                  <span>{{ stat.label }}</span>
+                  <em class="stat-hint">{{ stat.hint }}</em>
+                </div>
+              </article>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <p class="section-eyebrow">LEARNING PATH</p>
+                <h3>四步开启今日复习</h3>
+                <p>按需进入模块，不用安装任何软件。</p>
+              </div>
+            </div>
+            <div class="feature-grid">
+              <article class="feature-card" v-for="(item, index) in featureCards" :key="item.title">
+                <span class="feature-index">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="feature-icon" :class="item.tone">
+                  <svg class="icon"><use :href="'#icon-' + item.icon"></use></svg>
+                </span>
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.desc }}</p>
+                <button type="button" class="text-btn" @click="navigate(item.target)">
+                  进入模块
+                  <svg class="icon icon-sm"><use href="#icon-arrow-right"></use></svg>
+                </button>
+              </article>
+            </div>
+
+            <div class="tip-panel">
+              <div class="tip-head">
+                <span class="tip-icon"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+                <h3>建议的 20 分钟复习流程</h3>
+              </div>
+              <ol>
+                <li><strong>5 分钟</strong>：快速浏览 10 个高频词，先只看英文回忆释义。</li>
+                <li><strong>7 分钟</strong>：套用 1 个作文模板，替换主题词写出开头段。</li>
+                <li><strong>5 分钟</strong>：完成 1 道翻译题，写完再对照参考答案。</li>
+                <li><strong>3 分钟</strong>：把易错点记进笔记，考前集中回看。</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ========== 词汇背诵页 ========== -->
+          <section v-show="currentView === 'vocabulary'" class="view">
+            <div class="view-toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#icon-search"></use></svg>
+                <input v-model.trim="wordSearch" type="search" placeholder="搜索单词或中文释义" aria-label="搜索单词" />
+              </div>
+              <div class="filter-group" role="group" aria-label="词汇分类筛选">
+                <button type="button" v-for="category in wordCategories" :key="category"
+                  :class="['filter-btn', { active: wordCategory === category }]"
+                  @click="wordCategory = category">
+                  {{ category }}
+                </button>
+              </div>
+              <button type="button" class="primary-btn compact" @click="toggleAllMeanings">
+                <svg class="icon icon-sm"><use href="#icon-refresh"></use></svg>
+                {{ showAllMeanings ? '隐藏全部释义' : '显示全部释义' }}
+              </button>
+            </div>
+
+            <p class="result-line">
+              共 {{ filteredWords.length }} 个单词 · 点击卡片内按钮可单独切换释义
+            </p>
+
+            <div class="word-grid">
+              <article class="word-card" v-for="word in filteredWords" :key="word.word">
+                <div class="word-card-head">
+                  <div>
+                    <h3>{{ word.word }}</h3>
+                    <span class="phonetic">{{ word.phonetic }}</span>
+                  </div>
+                  <span class="word-pos">{{ word.pos }}</span>
+                </div>
+                <div class="meaning-area" :class="{ revealed: isWordRevealed(word.word) }">
+                  <p v-if="isWordRevealed(word.word)">{{ word.meaning }}</p>
+                  <p v-else class="meaning-hidden">释义已隐藏，点击下方按钮查看</p>
+                </div>
+                <div class="example-box" v-if="isWordRevealed(word.word)">
+                  <p>{{ word.example }}</p>
+                  <span>{{ word.exampleCn }}</span>
+                </div>
+                <div class="word-actions">
+                  <button type="button" class="mini-btn" @click="toggleWordMeaning(word.word)">
+                    {{ isWordRevealed(word.word) ? '隐藏释义' : '显示释义' }}
+                  </button>
+                  <span class="word-category">{{ word.category }}</span>
+                </div>
+              </article>
+            </div>
+
+            <div v-if="filteredWords.length === 0" class="empty-state">
+              <svg class="icon big-icon"><use href="#icon-search"></use></svg>
+              <h3>没有找到相关单词</h3>
+              <p>换个关键词或分类试试看。</p>
+            </div>
+          </section>
+
+          <!-- ========== 单词对对碰游戏页 ========== -->
+          <section v-show="currentView === 'match'" class="view">
+            <div class="match-layout">
+              <!-- 左侧：玩法说明与实时成绩 -->
+              <aside class="match-side">
+                <div class="match-intro-card">
+                  <span class="section-eyebrow">WORD MATCH GAME</span>
+                  <h2>翻牌配对，<br />把释义记牢。</h2>
+                  <p>每次翻开两张卡片，找出英文单词与对应的中文释义。全部配对成功即可通关。</p>
+                  <button type="button" class="primary-btn" @click="startMatchGame">
+                    <svg class="icon icon-sm"><use href="#icon-refresh"></use></svg>
+                    重新开局
+                  </button>
+                </div>
+
+                <div class="match-stats-card">
+                  <div class="match-stat">
+                    <span>用时</span>
+                    <strong>{{ formattedMatchTime }}</strong>
+                  </div>
+                  <div class="match-stat">
+                    <span>尝试次数</span>
+                    <strong>{{ matchAttempts }}</strong>
+                  </div>
+                  <div class="match-stat">
+                    <span>准确率</span>
+                    <strong>{{ matchAccuracy }}%</strong>
+                  </div>
+                </div>
+
+                <div class="match-progress-card">
+                  <div class="match-progress-head">
+                    <span>配对进度</span>
+                    <strong>{{ matchMatchedCount }} / {{ matchTotalPairs }}</strong>
+                  </div>
+                  <div class="progress-track"><i :style="{ width: matchProgress + '%' }"></i></div>
+                </div>
+
+                <transition name="pop">
+                  <div v-if="matchFinished" class="match-win-card">
+                    <svg class="icon"><use href="#icon-trophy"></use></svg>
+                    <strong>恭喜通关！</strong>
+                    <p>用时 {{ formattedMatchTime }}，共尝试 {{ matchAttempts }} 次。</p>
+                  </div>
+                </transition>
+              </aside>
+
+              <!-- 右侧：翻牌卡片网格 -->
+              <div class="match-board">
+                <div class="match-board-head">
+                  <div>
+                    <h3>找出配对的单词与释义</h3>
+                    <p>点击卡片翻开，配对成功会自动消除</p>
+                  </div>
+                  <span class="match-badge">
+                    <svg class="icon icon-sm"><use href="#icon-game"></use></svg>
+                    {{ matchTotalPairs }} 对
+                  </span>
+                </div>
+
+                <div class="match-grid">
+                  <button
+                    type="button"
+                    v-for="(card, index) in matchCards"
+                    :key="card.key"
+                    class="match-card"
+                    :class="{ flipped: card.flipped || card.matched, matched: card.matched }"
+                    :disabled="card.matched"
+                    @click="flipMatchCard(index)"
+                    :aria-label="card.flipped ? card.text : '未翻开的卡片'"
+                  >
+                    <span class="match-card-inner">
+                      <span class="match-face match-back">
+                        <svg class="icon"><use href="#icon-sparkles"></use></svg>
+                        <em>?</em>
+                      </span>
+                      <span class="match-face match-front" :class="'front-' + card.type">
+                        <small>{{ card.type === 'en' ? 'ENGLISH' : '中文释义' }}</small>
+                        <strong>{{ card.text }}</strong>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+
+                <p class="match-tip">
+                  <svg class="icon icon-sm"><use href="#icon-light"></use></svg>
+                  小提示：先记住大写开头的英文卡，再去对应区域找中文释义，速度会更快。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== 单词默写练习页 ========== -->
+          <section v-show="currentView === 'dictation'" class="view">
+            <div class="dictation-layout">
+              <!-- 左侧：答题主区 -->
+              <section class="dictation-main">
+                <div class="dictation-setup">
+                  <div class="setup-block">
+                    <span class="setup-label">默写方向</span>
+                    <div class="segmented" role="group" aria-label="默写方向">
+                      <button type="button" :class="{ active: dictationMode === 'en2cn' }"
+                        @click="setDictationMode('en2cn')">看英文 · 写中文</button>
+                      <button type="button" :class="{ active: dictationMode === 'cn2en' }"
+                        @click="setDictationMode('cn2en')">看中文 · 写英文</button>
+                    </div>
+                  </div>
+                  <div class="setup-block">
+                    <span class="setup-label">本轮题量</span>
+                    <div class="segmented" role="group" aria-label="本轮题量">
+                      <button type="button" v-for="size in [5, 8, 10]" :key="size"
+                        :class="{ active: dictationSize === size }"
+                        @click="setDictationSize(size)">{{ size }} 题</button>
+                    </div>
+                  </div>
+                  <button type="button" class="mini-btn" @click="startDictation">
+                    <svg class="icon icon-sm"><use href="#icon-refresh"></use></svg>
+                    换一批
+                  </button>
+                </div>
+
+                <!-- 答题进行中 -->
+                <template v-if="dictationCurrentWord && !dictationFinished">
+                  <div class="dictation-card">
+                    <div class="dictation-card-head">
+                      <span class="question-index">
+                        第 {{ dictationIndex + 1 }} / {{ dictationQueue.length }} 题
+                      </span>
+                      <span class="question-mode">
+                        {{ dictationMode === 'en2cn' ? '英译中' : '中译英' }}
+                      </span>
+                    </div>
+
+                    <div class="prompt-box">
+                      <span class="prompt-label">
+                        {{ dictationMode === 'en2cn' ? '请根据英文写出中文释义' : '请根据中文写出英文单词' }}
+                      </span>
+                      <h2>{{ dictationMode === 'en2cn' ? dictationCurrentWord.word : dictationCurrentWord.meaning }}</h2>
+                      <span v-if="dictationMode === 'en2cn'" class="prompt-phonetic">
+                        {{ dictationCurrentWord.phonetic }} · {{ dictationCurrentWord.pos }}
+                      </span>
+                    </div>
+
+                    <div class="answer-box">
+                      <label class="field-label" for="dictation-input">你的答案</label>
+                      <input
+                        id="dictation-input"
+                        v-model.trim="dictationInput"
+                        class="text-input dictation-input"
+                        type="text"
+                        :disabled="!!dictationCurrentResult"
+                        placeholder="在此输入答案，按回车提交"
+                        @keyup.enter="submitDictation"
+                      />
+                      <div class="answer-actions">
+                        <button type="button" class="primary-btn" :disabled="!!dictationCurrentResult"
+                          @click="submitDictation">
+                          <svg class="icon icon-sm"><use href="#icon-check"></use></svg>
+                          提交答案
+                        </button>
+                        <button type="button" class="secondary-btn" :disabled="!!dictationCurrentResult"
+                          @click="skipDictation">跳过这题</button>
+                      </div>
+                    </div>
+
+                    <!-- 提交后的即时反馈 -->
+                    <transition name="pop">
+                      <div v-if="dictationCurrentResult" class="feedback-box"
+                        :class="dictationCurrentResult.correct ? 'is-correct' : 'is-wrong'">
+                        <div class="feedback-head">
+                          <svg class="icon icon-sm">
+                            <use :href="dictationCurrentResult.correct ? '#icon-check' : '#icon-refresh'"></use>
+                          </svg>
+                          <strong>
+                            {{ dictationCurrentResult.skipped ? '本题已跳过' : (dictationCurrentResult.correct ? '回答正确' : '回答错误') }}
+                          </strong>
+                        </div>
+                        <p class="feedback-line"><span>正确答案</span>{{ dictationAnswer }}</p>
+                        <p v-if="dictationCurrentResult.userAnswer" class="feedback-line">
+                          <span>你的答案</span>{{ dictationCurrentResult.userAnswer }}
+                        </p>
+                        <div class="feedback-example">
+                          <p>{{ dictationCurrentWord.example }}</p>
+                          <span>{{ dictationCurrentWord.exampleCn }}</span>
+                        </div>
+                      </div>
+                    </transition>
+
+                    <div class="dictation-nav">
+                      <button type="button" class="secondary-btn" :disabled="dictationIndex === 0"
+                        @click="prevDictation">上一题</button>
+                      <button type="button" class="primary-btn" :disabled="dictationIndex >= dictationQueue.length - 1"
+                        @click="nextDictation">下一题</button>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 本轮完成成绩单 -->
+                <div v-else class="dictation-finish">
+                  <div class="finish-icon"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
+                  <h2>本轮默写完成！</h2>
+                  <p>共 {{ dictationAnsweredCount }} 题，答对 {{ dictationCorrectCount }} 题，正确率 {{ dictationAccuracy }}%。</p>
+                  <div v-if="dictationCorrectCount < dictationAnsweredCount" class="finish-review">
+                    <h3>这些单词还需要加强</h3>
+                    <div class="finish-word" v-for="(item, index) in dictationResults.filter(r => !r.correct)" :key="index">
+                      <strong>{{ item.word }}</strong>
+                      <span>{{ item.answer }}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="primary-btn" @click="startDictation">
+                    <svg class="icon icon-sm"><use href="#icon-refresh"></use></svg>
+                    再来一轮
+                  </button>
+                </div>
+              </section>
+
+              <!-- 右侧：成绩与答题记录 -->
+              <aside class="dictation-side">
+                <div class="dictation-score-card">
+                  <span class="score-label">本轮正确率</span>
+                  <strong class="score-value">{{ dictationAccuracy }}%</strong>
+                  <div class="progress-track"><i :style="{ width: dictationAccuracy + '%' }"></i></div>
+                  <p>{{ dictationCorrectCount }} / {{ dictationAnsweredCount }} 题答对</p>
+                </div>
+
+                <div class="dictation-review-card">
+                  <h3>答题记录</h3>
+                  <p class="review-hint">点击题号回看对应题目</p>
+                  <div class="review-list">
+                    <button type="button" class="review-item"
+                      v-for="(item, index) in dictationResults" :key="index"
+                      :class="item.correct ? 'is-ok' : 'is-no'"
+                      :disabled="dictationFinished"
+                      @click="dictationIndex = index">
+                      <span class="review-num">{{ index + 1 }}</span>
+                      <span class="review-word">{{ item.word }}</span>
+                      <svg class="icon icon-sm">
+                        <use :href="item.correct ? '#icon-check' : '#icon-refresh'"></use>
+                      </svg>
+                    </button>
+                    <p v-if="dictationResults.length === 0" class="review-empty">还没有作答记录</p>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ========== 作文模板页 ========== -->
+          <section v-show="currentView === 'writing'" class="view">
+            <div class="notice-bar">
+              <svg class="icon"><use href="#icon-sparkles"></use></svg>
+              <span>将模板中的「...」替换为作文主题即可使用，建议先背熟框架再练习扩写。</span>
+            </div>
+            <div class="template-grid">
+              <article class="template-card" v-for="(item, index) in writingTemplates" :key="item.id">
+                <div class="template-top">
+                  <span class="template-index">{{ String(index + 1).padStart(2, '0') }}</span>
+                  <span class="template-tag">{{ item.tag }}</span>
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p class="template-scene">适用场景：{{ item.scene }}</p>
+                <div class="template-outline">
+                  <span v-for="(point, pIndex) in item.outline" :key="pIndex">{{ point }}</span>
+                </div>
+                <pre class="template-body">{{ item.content }}</pre>
+                <button type="button" class="primary-btn full" @click="copyText(item.content)">
+                  <svg class="icon icon-sm"><use href="#icon-copy"></use></svg>
+                  复制模板
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== 翻译练习页 ========== -->
+          <section v-show="currentView === 'translation'" class="view">
+            <div class="practice-layout">
+              <div class="practice-main">
+                <article class="practice-card">
+                  <div class="practice-meta">
+                    <span>第 {{ currentTranslationIndex + 1 }} / {{ translationExercises.length }} 题</span>
+                    <span class="difficulty">{{ currentExercise.level }}</span>
+                  </div>
+                  <h3 class="chinese-sentence">{{ currentExercise.chinese }}</h3>
+
+                  <label class="field-label" :for="'answer-' + currentExercise.id">我的翻译</label>
+                  <textarea :id="'answer-' + currentExercise.id" class="answer-area" rows="5"
+                    :value="translationDrafts[currentExercise.id] || ''"
+                    @input="updateTranslationDraft(currentExercise.id, $event)"
+                    placeholder="先自己写一遍，再对照参考译文……"></textarea>
+
+                  <div class="practice-actions">
+                    <button type="button" class="secondary-btn" @click="toggleReference(currentExercise.id)">
+                      {{ isReferenceVisible(currentExercise.id) ? '收起参考答案' : '查看参考答案' }}
+                    </button>
+                    <div class="pager">
+                      <button type="button" class="pager-btn" :disabled="currentTranslationIndex === 0" @click="prevExercise">
+                        <svg class="icon icon-sm"><use href="#icon-arrow-left"></use></svg>
+                        上一题
+                      </button>
+                      <button type="button" class="pager-btn"
+                        :disabled="currentTranslationIndex === translationExercises.length - 1"
+                        @click="nextExercise">
+                        下一题
+                        <svg class="icon icon-sm"><use href="#icon-arrow-right"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div v-if="isReferenceVisible(currentExercise.id)" class="reference-panel">
+                    <div class="reference-head">
+                      <svg class="icon"><use href="#icon-check"></use></svg>
+                      <strong>参考译文</strong>
+                    </div>
+                    <p>{{ currentExercise.english }}</p>
+                    <div class="key-points">
+                      <span v-for="(point, pIndex) in currentExercise.points" :key="pIndex">{{ point }}</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="practice-side">
+                <div class="side-panel">
+                  <h3>练习建议</h3>
+                  <p>先独立翻译，再打开参考答案，重点观察句式和固定搭配。</p>
+                  <ul>
+                    <li>长句先找主干，再处理修饰成分。</li>
+                    <li>多用 "There be"、定语从句和非谓语结构。</li>
+                    <li>把好用的表达记进笔记，形成自己的语料库。</li>
+                  </ul>
+                </div>
+                <div class="side-panel accent-panel">
+                  <h3>答题顺序</h3>
+                  <div class="step-line"><span>1</span>通读中文，确定时态和语态</div>
+                  <div class="step-line"><span>2</span>写出核心主谓宾结构</div>
+                  <div class="step-line"><span>3</span>补充修饰成分并检查拼写</div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ========== 笔记页 ========== -->
+          <section v-show="currentView === 'notes'" class="view">
+            <div class="notes-layout">
+              <section class="note-form-card">
+                <div class="section-heading small">
+                  <div>
+                    <h3>{{ editingNoteId ? '编辑笔记' : '新建笔记' }}</h3>
+                    <p>记录易错词、万能句型或课堂重点。</p>
+                  </div>
+                </div>
+                <form @submit.prevent="saveNote">
+                  <label class="field-label" for="note-title">标题</label>
+                  <input id="note-title" v-model.trim="noteForm.title" class="text-input" type="text"
+                    maxlength="40" placeholder="例如：常混用的几个动词" />
+
+                  <label class="field-label" for="note-tag">分类</label>
+                  <select id="note-tag" v-model="noteForm.tag" class="text-input">
+                    <option v-for="tag in noteTags" :key="tag" :value="tag">{{ tag }}</option>
+                  </select>
+
+                  <label class="field-label" for="note-content">内容</label>
+                  <textarea id="note-content" v-model="noteForm.content" class="text-input note-textarea"
+                    rows="7" placeholder="写下你想记住的内容……（Ctrl + Enter 快速保存）"
+                    @keydown.ctrl.enter.prevent="saveNote" @keydown.meta.enter.prevent="saveNote"></textarea>
+
+                  <div class="form-actions">
+                    <button type="submit" class="primary-btn">
+                      {{ editingNoteId ? '保存修改' : '添加笔记' }}
+                    </button>
+                    <button v-if="editingNoteId" type="button" class="secondary-btn" @click="cancelEdit">取消编辑</button>
+                  </div>
+                  <p class="form-hint">
+                    <svg class="icon icon-sm"><use href="#icon-shield"></use></svg>
+                    笔记只保存在当前浏览器的 localStorage 中，不会上传到服务器。
+                  </p>
+                </form>
+              </section>
+
+              <section class="note-list-card">
+                <div class="note-list-toolbar">
+                  <div class="search-box">
+                    <svg class="icon"><use href="#icon-search"></use></svg>
+                    <input v-model.trim="noteSearch" type="search" placeholder="搜索笔记标题或内容" aria-label="搜索笔记" />
+                  </div>
+                  <select v-model="noteTagFilter" class="text-input compact-select" aria-label="按分类筛选笔记">
+                    <option value="全部">全部分类</option>
+                    <option v-for="tag in noteTags" :key="tag" :value="tag">{{ tag }}</option>
+                  </select>
+                </div>
+
+                <div class="note-list" v-if="filteredNotes.length">
+                  <article class="note-item" v-for="note in filteredNotes" :key="note.id">
+                    <div class="note-item-head">
+                      <h3>{{ note.title }}</h3>
+                      <span class="note-tag" :class="tagClass(note.tag)">{{ note.tag }}</span>
+                    </div>
+                    <p class="note-content">{{ note.content }}</p>
+                    <div class="note-meta">
+                      <span>{{ formatDate(note.updatedAt) }}</span>
+                      <div class="note-btns">
+                        <button type="button" @click="editNote(note)">编辑</button>
+                        <button type="button" class="danger" @click="deleteNote(note.id)">删除</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div v-else class="empty-state">
+                  <svg class="icon big-icon"><use href="#icon-note"></use></svg>
+                  <h3>这里还没有笔记</h3>
+                  <p>{{ notes.length ? '试试调整搜索条件。' : '在左侧写下第一条笔记吧。' }}</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- 全局轻提示 -->
+    <transition name="toast">
+      <div v-if="toastMessage" class="toast" role="status">
+        <svg class="icon icon-sm"><use href="#icon-check"></use></svg>
+        {{ toastMessage }}
+      </div>
+    </transition>
+  </div>
+
+  <noscript>
+    <div class="noscript">请开启 JavaScript 后再使用本网站。</div>
+  </noscript>
+
+  <!-- 本地 Vue 3 完整版（含模板编译器），无需联网即可运行 -->
+  <script src="./vendor/vue.global.prod.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
